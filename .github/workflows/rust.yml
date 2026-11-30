@@ -31,6 +31,7 @@ jobs:
       - run: cargo clippy --workspace --all-targets --locked -- -D warnings
       - run: cargo test --workspace --locked
       - run: cargo test -p rosetta --test storage_graph --locked -- --ignored
+      - run: cargo test -p rosetta --test review_regressions --locked -- --ignored
       - run: cargo build --locked
       - run: python3 tests/transport_matrix.py
       - run: python3 scripts/audit_public.py

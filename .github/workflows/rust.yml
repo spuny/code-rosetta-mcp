@@ -31,8 +31,20 @@ jobs:
       - run: cargo clippy --workspace --all-targets --locked -- -D warnings
       - run: cargo test --workspace --locked
       - run: cargo test -p rosetta --test storage_graph --locked -- --ignored
+      - run: cargo test -p rosetta --test review_regressions --locked -- --ignored
       - run: cargo build --locked
       - run: python3 tests/transport_matrix.py
       - run: python3 scripts/audit_public.py
       - run: python3 scripts/license_bundle.py target/third-party
       - run: docker build -t rosetta:test .
+  macos-build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rust toolchain
+        run: |
+          rustup toolchain install 1.98.1 --profile minimal
+          rustup override set 1.98.1
+      - run: cargo build --release --locked
+      - run: python3 scripts/license_bundle.py target/third-party
+      - run: test "$(uname -s)-$(uname -m)" = Darwin-arm64

@@ -4,7 +4,7 @@ A cross-language code graph and search tool for coding agents, written in Rust.
 Parse Python, Terraform/HCL, YAML, Jinja2, Dockerfile, Bash and Go templates (Helm)
 into one graph, then query names, source text, references and change impact.
 
-This branch introduces the **2.0 alpha Rust implementation**. It has no
+`master` holds the **2.0 alpha Rust implementation**. It has no
 Sourcebot/Saucebot UI or compatibility API. The previous Python source remains in
 `code_rosetta/`; existing Python releases and tags are unchanged.
 
